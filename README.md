@@ -1,150 +1,141 @@
+<div align="center">
+
 # Amaze QBank
 
-Amaze QBank is a student-led question-paper archive for VIT Chennai theory courses. It provides a searchable library of previous papers, a community submission form, and a moderation preview built with Next.js and React.
+### Past papers, easier to find.
 
-> **Prototype status:** The current data and moderation workflow are frontend demonstrations. Paper records and moderation queue entries come from mock data, and submissions are not yet persisted to a database.
+A student-led question-paper archive for VIT Chennai theory courses. Search the collection, explore a submission preview, and see how paper moderation could work.
 
-## Features
+[![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=next.js&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![CSS Modules](https://img.shields.io/badge/Styles-CSS%20Modules-264DE4?logo=cssmodules&logoColor=white)](https://nextjs.org/docs/app/getting-started/css)
+[![ESLint](https://img.shields.io/badge/Linting-ESLint-4B32C3?logo=eslint&logoColor=white)](https://eslint.org/)
 
-- Search papers by course code, subject, exam type, or academic year
-- Filter the archive by course, exam type, and semester
-- Sort papers by latest year or course code
-- Submit theory papers through an external sharing link
-- Preview submission details before sending
-- Review, approve, reject, or reset mock submissions
-- Switch between light and dark themes
-- Responsive layouts for desktop and mobile
+</div>
 
-## Application Routes
+> **Prototype:** This is a frontend demonstration. Archive and moderation records use mock data; submissions are not uploaded, sent to admins, or saved to a database.
 
-| Route | Purpose |
+## ✨ Highlights
+
+- **Find papers:** Search by course code, subject, exam type, or academic year; filter by course, exam, and semester.
+- **Browse your way:** Sort by latest year or course code.
+- **Preview contributions:** Enter paper details and an HTTPS sharing link to preview a submission locally.
+- **Explore moderation:** Filter mock submissions and try the approve, reject, and reset actions.
+- **Choose a theme:** Switch between light and dark modes.
+- **Use on any screen:** Responsive layouts support desktop and mobile.
+
+## 🖥️ Screenshots & Demo
+
+There is no hosted demo or application screenshot in the repository yet. To explore the current UI, start the app locally and visit:
+
+| Page | Local route |
 | --- | --- |
-| `/` | Paper archive, search, filters, sorting, and paper cards |
-| `/submit` | Community submission form and submission preview |
-| `/admin` | Moderation queue with status filters and demo actions |
+| Paper archive | [http://localhost:3000/](http://localhost:3000/) |
+| Submission form and preview | [http://localhost:3000/submit](http://localhost:3000/submit) |
+| Moderation queue | [http://localhost:3000/admin](http://localhost:3000/admin) |
 
-## Tech Stack
+The submission preview is local only; nothing is uploaded or sent to an administrator.
 
-- [Next.js 15](https://nextjs.org/) App Router
-- [React 19](https://react.dev/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [CSS Modules](https://nextjs.org/docs/app/getting-started/css)
-- [Lucide React](https://lucide.dev/) icons
-- ESLint 9 with Next.js Core Web Vitals and TypeScript rules
+## 🧰 Tech Stack
 
-## Getting Started
+| Technology | Use |
+| --- | --- |
+| [Next.js 15](https://nextjs.org/) App Router | Application framework and routes |
+| [React 19](https://react.dev/) | UI components |
+| [TypeScript](https://www.typescriptlang.org/) | Type-safe application code |
+| [CSS Modules](https://nextjs.org/docs/app/getting-started/css) | Component-scoped styling |
+| [Lucide React](https://lucide.dev/) | Icons |
+| ESLint 9 | Next.js Core Web Vitals and TypeScript lint rules |
+
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js 18.18 or newer
+- [Node.js](https://nodejs.org/) 18.18 or newer
 - npm (included with Node.js)
 
-### Installation
+### 1. Clone the repository
 
 ```bash
-# Clone the repository
-git clone <repository-url>
-cd amaze-qbank
+git clone https://github.com/AmazeContinuityProjects/AmazeCC-QuestionBank.git
+cd AmazeCC-QuestionBank
+```
 
-# Install dependencies
+### 2. Install dependencies
+
+```bash
 npm install
 ```
 
-### Run Locally
+### 3. Start the development server
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in a browser.
+Open [http://localhost:3000](http://localhost:3000). The development server supports hot reloading as you edit files in `app/`, `components/`, and `lib/`.
 
-The development server supports hot reloading. Changes under `app/`, `components/`, or `lib/` are reflected in the browser as you edit.
-
-## Available Scripts
+## 📜 Scripts
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Start the Next.js development server |
-| `npm run build` | Create an optimized production build |
-| `npm run start` | Start the production server |
+| `npm run dev` | Start the development server |
 | `npm run lint` | Run ESLint across the project |
+| `npm run build` | Create an optimized production build |
+| `npm run start` | Serve the production build |
 
-## Project Structure
-
-```text
-app/
-  admin/             Moderation queue page
-  submit/            Question-paper submission page
-  layout.tsx         Root layout, metadata, header, footer, theme provider
-  page.tsx           Main paper library page
-  globals.css        Global tokens, theme variables, and base styles
-components/          Reusable UI components and CSS Modules
-lib/
-  mock-data.tsx      Courses, papers, and moderation queue data
-  question-bank-options.ts
-                     Shared exam, semester, status, and filter constants
-public/              Static images and icons
-next.config.ts       Next.js configuration
-tsconfig.json        TypeScript configuration
-eslint.config.mjs    ESLint configuration
-```
-
-Use the `@/*` TypeScript path alias to import project modules from the repository root.
-
-## Current Data Model
-
-Mock course, paper, and moderation data is defined in [lib/mock-data.tsx](lib/mock-data.tsx). Shared option types are defined in [lib/question-bank-options.ts](lib/question-bank-options.ts).
-
-The prototype currently assumes:
-
-- Each paper belongs to a course with a course code and regulation
-- Exam types include CAT-I, CAT-II, FAT, and Quiz
-- Semesters include Fall and Winter
-- Submission links must use HTTPS
-- Moderation statuses are Pending, Approved, and Rejected
-
-The submission and moderation pages use React state, so changes are lost when the page is refreshed. Paper links in the mock data are placeholder URLs.
-
-## Submission Requirements
-
-The submission form requires:
-
-- Paper title
-- Course
-- Exam type
-- Semester
-- Academic year
-- A valid HTTPS sharing URL
-
-Additional notes are optional. The form also warns against submitting lab-only or project-only assessments.
-
-Before a production submission is enabled, connect the form to validated storage or API endpoints and implement authentication, file/link scanning, duplicate detection, and moderation permissions.
-
-## Theme and Storage
-
-The theme provider stores the selected light or dark theme in browser `localStorage` under `amaze-theme`. The server-rendered layout includes `suppressHydrationWarning` to avoid mismatches while the saved theme is applied.
-
-## Production Build
+To test a production build:
 
 ```bash
 npm run build
 npm run start
 ```
 
-The production build should be served from Node.js or deployed to a platform that supports Next.js server output.
+## 🗂️ Project Structure
 
-## Environment Variables
+```text
+app/
+  admin/             Moderation queue page
+  submit/            Submission page
+  layout.tsx         Root layout, metadata, header, footer, theme provider
+  page.tsx           Paper archive
+  globals.css        Global styles, design tokens, and theme variables
+components/          Reusable UI components and CSS Modules
+lib/
+  mock-data.tsx      Mock courses, papers, and moderation queue
+  question-bank-options.ts
+                     Shared exam, semester, status, and filter options
+public/              Static images and icons
+next.config.ts       Next.js configuration
+tsconfig.json        TypeScript configuration
+eslint.config.mjs    ESLint configuration
+```
 
-No environment variables are currently required for the mock frontend. If backend services or deployment integrations are added, document their names and provide an `.env.example` file while keeping secrets out of source control.
+Use the `@/*` TypeScript path alias to import modules from the repository root.
 
-## Contributing
+## 📚 Data & Prototype Notes
 
-1. Create a feature or fix branch.
-2. Follow the existing TypeScript, React, CSS Module, and file naming patterns.
-3. Keep mock data and shared constants typed.
+Mock courses, papers, and moderation records are defined in [lib/mock-data.tsx](lib/mock-data.tsx); shared options and types are in [lib/question-bank-options.ts](lib/question-bank-options.ts).
+
+- Papers belong to a course with a course code and regulation.
+- Paper exam types are CAT-I, CAT-II, FAT, and Quiz. Submissions also allow Other.
+- Semesters are Fall and Winter; moderation statuses are Pending, Approved, and Rejected.
+- The submission form requires a title, course, exam type, semester, academic year, and valid HTTPS sharing URL. An additional note is optional.
+- Form and moderation interactions use in-memory React state and reset on refresh. Paper and submission links in mock data are placeholders.
+- The selected theme is stored in browser `localStorage` under `amaze-theme`.
+- No environment variables or backend services are currently required.
+
+Before enabling real submissions, connect validated storage or API endpoints and implement authentication, file/link scanning, duplicate detection, and moderation permissions.
+
+## 🤝 Contributing
+
+1. Create a branch for your feature or fix.
+2. Follow the existing TypeScript, React, CSS Modules, and naming conventions.
+3. Keep shared data and options typed.
 4. Run `npm run lint` and `npm run build` before opening a pull request.
-5. Use clear commit messages and explain any new environment requirements.
+5. Document any new environment requirements; keep secrets out of source control.
 
-## License
+## 📄 License
 
-No license has been declared. Add a `LICENSE` file before using or distributing this project outside the repository's intended team.
+No license has been declared. Add a `LICENSE` file before using or distributing this project outside its intended team.
