@@ -1,0 +1,28 @@
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.label input,
+.label select,
+.label textarea {
+  width: 100%;
+  border: 1px solid var(--input-border-color);
+  background: var(--input-background-color);
+  color: var(--input-text-color);
+  padding: 12px;
+  font-size: 12px;
+  outline: none;
+  border-radius: 0;
+  margin-top: 2px;
+  font-weight: 400;
+}
+
+.label input:focus,
+.label select:focus,
+.label textarea:focus {
+  border-color: var(--input-focus-color);
+}

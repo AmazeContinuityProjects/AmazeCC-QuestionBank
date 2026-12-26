@@ -1,0 +1,17 @@
+.shell {
+  max-width: 1440px;
+  margin: auto;
+  padding: 0 5vw;
+}
+
+.inner {
+  padding-top: 24px;
+  padding-bottom: 100px;
+  min-height: 75vh;
+}
+
+@media (max-width: 650px) {
+  .shell {
+    padding: 0 20px;
+  }
+}

@@ -1,0 +1,188 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 58px);
+  margin-top: 30px;
+  padding: 0 2% 24px;
+}
+
+.intro {
+  --green-board-frame-width: 10px;
+  padding: clamp(24px, 3vw, 38px);
+}
+
+.intro h1 {
+  font: 400 clamp(48px, 6vw, 72px)/.98 'Fredericka the Great', serif;
+  letter-spacing: 0;
+  margin: 25px 0 22px;
+  color: var(--heading-color);
+}
+
+.intro h1 em {
+  color: var(--hero-accent-text-color);
+  font-style: normal;
+}
+
+.intro > p {
+  max-width: 390px;
+  color: var(--hero-subtitle-text-color);
+  font: 12px/1.9 'DM Mono', monospace;
+}
+
+.aside {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  max-width: 410px;
+  border-top: 1px solid var(--section-border-color);
+  padding: 14px 0 0;
+  margin-top: 17px;
+}
+
+.aside svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--hero-accent-text-color);
+}
+
+.aside span {
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--hero-secondary-text-color);
+}
+
+.form {
+  min-width: 0;
+  background: var(--case-paper-texture);
+  background-color: var(--case-paper);
+  color: var(--case-ink);
+  border: 1px solid var(--case-frame);
+  border-radius: var(--case-paper-radius, 3px);
+  padding: clamp(22px, 3vw, 36px);
+  box-shadow:
+    inset 0 0 0 1px var(--case-frame-inner),
+    var(--case-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.formTopline {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font: 9px 'DM Mono', monospace;
+  letter-spacing: 1.1px;
+  color: var(--case-ink-faint);
+  border-bottom: 1px solid var(--case-frame);
+  padding-bottom: 15px;
+}
+
+.formTopline span:first-child {
+  color: var(--case-accent);
+  font-weight: 600;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.form label > span {
+  color: var(--case-ink-secondary);
+  font: 600 10px 'DM Mono', monospace;
+  letter-spacing: .4px;
+}
+
+.form label input,
+.form label select,
+.form label textarea {
+  border-color: var(--case-frame);
+  border-radius: 2px;
+  background: var(--case-paper);
+  color: var(--case-ink);
+  font: 12px 'DM Sans', sans-serif;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.form label input::placeholder,
+.form label textarea::placeholder {
+  color: var(--case-ink-faint);
+  opacity: .85;
+}
+
+.form label input:focus,
+.form label select:focus,
+.form label textarea:focus {
+  border-color: var(--case-accent);
+  box-shadow: 0 0 0 2px var(--case-accent-soft);
+}
+
+.form label textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.form label select option {
+  background: var(--case-paper);
+  color: var(--case-ink);
+}
+
+.footnote {
+  border-top: 1px solid var(--case-frame);
+  padding-top: 12px;
+  font: 10px/1.7 'DM Mono', monospace;
+  color: var(--case-ink-faint);
+  text-align: left;
+  margin: 0;
+}
+
+.error {
+  border: 1px solid var(--danger-text-color);
+  background: var(--danger-background-color);
+  color: var(--danger-text-color);
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 10px 12px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: 24px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 650px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .intro h1 {
+    font-size: clamp(48px, 13vw, 64px);
+  }
+
+  .intro {
+    padding: 22px;
+  }
+
+  .form {
+    padding: 22px 18px;
+  }
+
+  .formTopline {
+    font-size: 8px;
+    letter-spacing: .6px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}

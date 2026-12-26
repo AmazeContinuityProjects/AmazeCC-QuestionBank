@@ -1,0 +1,24 @@
+.row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) auto;
+  gap: 10px;
+  margin: 13px 0 28px;
+}
+
+.row label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.row label > span {
+  font: 400 13px 'Rye', monospace;
+  letter-spacing: 1.2px;
+  color: var(--filter-heading);
+}
+
+@media (max-width: 650px) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+}

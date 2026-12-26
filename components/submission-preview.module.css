@@ -1,0 +1,96 @@
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--modal-overlay-color);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.previewModal {
+  max-height: min(90vh, 760px);
+  overflow-y: auto;
+  width: min(520px, 100%);
+  background: var(--case-paper-texture);
+  background-color: var(--case-paper);
+  color: var(--case-ink);
+  border: 1px solid var(--case-frame);
+  border-radius: var(--case-paper-radius, 3px);
+  padding: clamp(22px, 5vw, 34px);
+  box-shadow:
+    inset 0 0 0 1px var(--case-frame-inner),
+    var(--case-shadow);
+}
+
+.previewModal h2 {
+  font: 400 38px 'Fredericka the Great', serif;
+  margin: 8px 0;
+}
+
+.previewModal h2 em {
+  color: var(--case-accent);
+  font-style: normal;
+}
+
+.previewModal > p {
+  color: var(--case-ink-faint);
+  margin: 0;
+}
+
+.modalSuccess {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--case-folder);
+  color: var(--case-clip-color);
+  border: 1px solid var(--case-frame);
+  margin-bottom: 22px;
+}
+
+.previewDetails {
+  background: var(--case-folder);
+  border: 1px solid var(--case-frame);
+  padding: 16px;
+  margin: 20px 0;
+  display: grid;
+  gap: 13px;
+}
+
+.previewDetails div {
+  display: grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--case-frame);
+}
+
+.previewDetails div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.previewDetails small {
+  font: 600 9px 'DM Mono', monospace;
+  color: var(--case-accent);
+  letter-spacing: 1.1px;
+}
+
+.previewDetails strong,
+.previewDetails a {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--case-ink);
+}
+
+.previewDetails a {
+  color: var(--case-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--case-frame);
+  text-underline-offset: 3px;
+}
+
+.previewDetails a:hover {
+  text-decoration-color: currentColor;
+}

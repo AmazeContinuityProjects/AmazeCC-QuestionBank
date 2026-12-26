@@ -1,0 +1,72 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 25px;
+  padding-top: 28px;
+}
+
+.status {
+  text-align: right;
+}
+
+.approved {
+  color: var(--success-text-color);
+}
+
+.rejected {
+  color: var(--error-text-color);
+}
+
+.reviewActions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 12px;
+  border-top: 1px dashed var(--case-frame);
+}
+
+.actionPair {
+  display: flex;
+  gap: 8px;
+}
+
+.actionPair button,
+.resetAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--case-frame);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--case-ink);
+  font: 500 9px 'DM Mono', monospace;
+  letter-spacing: .5px;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.actionPair button:first-child:hover {
+  background: var(--success-background-color);
+  color: var(--success-text-color);
+  border-color: var(--success-text-color);
+}
+
+.actionPair button:last-child:hover {
+  background: var(--danger-background-color);
+  color: var(--danger-text-color);
+  border-color: var(--danger-text-color);
+}
+
+.resetAction:hover {
+  background: var(--case-accent-soft);
+}
+
+@media (max-width: 650px) {
+  .list {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}

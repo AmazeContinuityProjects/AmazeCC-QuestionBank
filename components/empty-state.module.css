@@ -1,0 +1,15 @@
+.empty {
+  text-align: center;
+  padding: 65px 20px;
+  color: var(--muted-text-color);
+}
+
+.empty h3 {
+  font: 600 20px 'Space Grotesk';
+  color: var(--text-color);
+  margin: 13px 0 5px;
+}
+
+.empty p {
+  font-size: 12px;
+}

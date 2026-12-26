@@ -1,0 +1,59 @@
+.band {
+  color: var(--section-text-color);
+  padding: 34px 38px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 75px;
+}
+
+.icon {
+  width: 54px;
+  height: 54px;
+  border: 1px solid var(--section-border-color);
+  display: grid;
+  place-items: center;
+  flex: none;
+} 
+
+.band h2 {
+  font-size: clamp(20px, 3vw, 28px);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.8px;
+  line-height: 0.95;
+  margin: 25px 0 22px;
+}
+
+.band h2 em {
+  display: inline;
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 0.95;
+  letter-spacing: 0.8px;
+}
+
+.band p {
+  font-size: 11px;
+  color: var(--section-secondary-text-color);
+  margin: 0;
+}
+
+@media (max-width: 650px) {
+  .band {
+    padding: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 50px;
+  }
+
+  .band h2 {
+    font-size: 24px;
+  }
+
+  .band > div:nth-child(2) {
+    flex: 1;
+    min-width: 190px;
+  }
+}

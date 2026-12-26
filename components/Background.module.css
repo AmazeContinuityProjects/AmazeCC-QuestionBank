@@ -1,0 +1,67 @@
+.background-container {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  background-image: url("/BWstudydoodle-light.jpg");
+  opacity: 0.05;
+}
+
+.bgcoloring {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(to top, var(--background-overlay-color), transparent),
+    radial-gradient(
+      ellipse at 75% 15%,
+      var(--background-gold-strong-color) 0%,
+      var(--background-gold-medium-color) 30%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 5% 85%,
+      var(--background-olive-strong-color) 0%,
+      var(--background-olive-medium-color) 35%,
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      var(--background-light-start-color) 0%,
+      var(--background-light-middle-color) 45%,
+      var(--background-light-end-color) 100%
+    );
+}
+
+:global(:root[data-theme="dark"]) .bgcoloring {
+  background:
+    linear-gradient(to top, var(--background-overlay-color), transparent),
+    radial-gradient(
+      ellipse at 75% 15%,
+      var(--background-gold-strong-color) 0%,
+      var(--background-gold-medium-color) 30%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 5% 85%,
+      var(--background-olive-strong-color) 0%,
+      var(--background-olive-medium-color) 35%,
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      var(--background-dark-start-color) 0%,
+      var(--background-dark-middle-color) 45%,
+      var(--background-dark-end-color) 100%
+    );
+}
+
+:global(:root[data-theme="dark"]) .background {
+  background-image: url("/BWstudydoodle-inverted.jpg");
+}

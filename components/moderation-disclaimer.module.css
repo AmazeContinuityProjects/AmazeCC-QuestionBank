@@ -1,0 +1,7 @@
+.disclaimer {
+  font: 9px 'DM Mono';
+  letter-spacing: .5px;
+  color: var(--muted-text-color);
+  line-height: 1.8;
+  margin-top: 30px;
+}

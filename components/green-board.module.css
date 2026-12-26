@@ -1,0 +1,27 @@
+.board {
+  background-color: var(--section-dark-background-color);
+  background-image:
+    radial-gradient(
+      var(--hero-background-dot-color) 0.7px,
+      transparent 0.7px
+    ),
+    linear-gradient(135deg, var(--hero-background-start-color), var(--section-dark-background-color));
+  background-size: 4px 4px, 100% 100%;
+
+  border: var(--green-board-frame-width, 12px) solid var(--hero-frame-border-color);
+  border-radius: 7px;
+
+  box-shadow:
+    0 5px 14px var(--hero-shadow-color),
+    inset 0 0 35px var(--hero-inset-shadow-color);
+}
+
+.board :is(h1, h2, h3, h4, h5, h6) {
+  font-family: 'Fredericka the Great', serif;
+  color: var(--heading-color);
+}
+
+.board :is(h1, h2, h3, h4, h5, h6) em {
+  font-family: 'Fredericka the Great', serif;
+  color: var(--hero-accent-text-color);
+}

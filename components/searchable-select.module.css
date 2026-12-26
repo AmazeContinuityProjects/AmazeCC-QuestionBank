@@ -1,0 +1,166 @@
+
+.wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 12px;
+
+  background: var(--filter-background);
+  color: var(--filter-text);
+
+  border: 1px solid var(--filter-border);
+  border-radius: 2px;
+
+  font: 600 13px 'DM Sans', sans-serif;
+  text-align: left;
+
+  cursor: pointer;
+
+  box-shadow: 2px 2px 0 var(--filter-shadow);
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.trigger:hover {
+  background: var(--filter-hover);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--filter-focus);
+  outline-offset: 2px;
+}
+
+.trigger svg {
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+
+.rotated {
+  transform: rotate(180deg);
+}
+
+/* Dropdown panel */
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+
+  width: 100%;
+  min-width: 190px;
+
+  background: var(--filter-background);
+  border: 1px solid var(--filter-border);
+  border-radius: 3px;
+
+  box-shadow: 3px 5px 12px var(--filter-shadow);
+
+  overflow: hidden;
+}
+
+/* Search input */
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 10px 12px;
+
+  color: var(--filter-label);
+  border-bottom: 1px solid var(--filter-border);
+}
+
+.searchBox input {
+  width: 100%;
+  min-width: 0;
+
+  background: transparent;
+  color: var(--filter-text);
+
+  border: none;
+  outline: none;
+
+  font: 11px 'DM Sans', sans-serif;
+}
+
+.searchBox input::placeholder {
+  color: var(--filter-label);
+  opacity: 0.8;
+}
+
+.searchBox input:focus-visible {
+  outline: none;
+}
+
+/* Options */
+
+.options {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.option {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 10px;
+
+  background: transparent;
+  color: var(--filter-text);
+
+  border: none;
+  border-radius: 2px;
+
+  font: 500 13px 'DM Sans', sans-serif;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.option:hover,
+.option:focus-visible {
+  background: var(--filter-hover);
+  color: var(--filter-text);
+  outline: none;
+}
+
+.selected {
+  background: var(--filter-hover);
+  color: var(--filter-text);
+  font-weight: 600;
+}
+
+.option svg {
+  flex-shrink: 0;
+  color: var(--filter-focus);
+}
+
+.empty {
+  padding: 14px 10px;
+
+  color: var(--filter-label);
+  font: 11px 'DM Sans', sans-serif;
+  text-align: center;
+}

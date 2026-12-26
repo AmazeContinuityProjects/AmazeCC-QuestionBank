@@ -1,0 +1,99 @@
+.heroArt {
+  background: var(--section-dark-background-color);
+  position: relative;
+  min-height: 330px;
+  overflow: hidden;
+  color: var(--light-text-color);
+  box-shadow:
+  2px 2px 8px var(--hero-art-shadow-positive-color),
+  -2px -2px 8px var(--hero-art-shadow-negative-color);
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--hero-grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hero-grid-color) 1px, transparent 1px);
+  background-size: 32px 32px;
+  transform: rotate(-8deg) scale(1.2);
+}
+
+.stamp {
+  position: absolute;
+  left: 14%;
+  top: 18%;
+  width: 210px;
+  height: 210px;
+  border: 1px solid var(--hero-border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-9deg);
+  outline: 1px solid var(--hero-border-color);
+  outline-offset: 7px;
+}
+
+.stamp span {
+  font: 700 74px/.9 'Space Grotesk';
+  letter-spacing: -7px;
+}
+
+.stamp strong {
+  font: 12px 'DM Mono';
+  letter-spacing: 4px;
+  margin-top: 8px;
+}
+
+.stamp small {
+  font: 8px 'DM Mono';
+  letter-spacing: 1px;
+  margin-top: 24px;
+  color: var(--hero-muted-text-color);
+}
+
+.note {
+  position: absolute;
+  right: 8%;
+  top: 12%;
+  font: 10px 'DM Mono';
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--hero-secondary-text-color);
+}
+
+.index {
+  position: absolute;
+  right: 8%;
+  bottom: 6%;
+  font: 700 31px/.85 'Space Grotesk';
+  color: var(--hero-index-color);
+  letter-spacing: 4px;
+}
+
+@media (max-width: 650px) {
+  .heroArt {
+    min-height: 280px;
+  }
+
+  .stamp {
+    width: 130px;
+    height: 130px;
+    left: 14%;
+    top: 25%;
+  }
+
+  .stamp span {
+    font-size: 60px;
+  }
+
+  .note {
+    top: 8%;
+  }
+
+  .index {
+    bottom: 6%;
+  }
+}
