@@ -1,13 +1,14 @@
 .hero {
   --green-board-frame-width: 12px;
 
-  min-height: 510px;
+  min-height: max(510px, calc(100svh - 138px));
+  align-content: center;
   display: grid;
   grid-template-columns: 1.1fr .9fr;
   position: relative;
   padding: 56px 40px 64px;
   gap: 40px;
-  margin-top: 30px;
+  margin: 30px 0;
 
   color: var(--heading-color);
 }
@@ -48,18 +49,9 @@
   margin-top: 30px;
 }
 
-.bottomline {
-  margin-top: 30px;
-  display: flex;
-  justify-content: flex-start;
-  font: 13px 'DM Mono';
-  letter-spacing: 1.2px;
-  color: var(--muted-text-color);
-}
-
 @media (max-width: 900px) {
   .hero {
-    min-height: 450px;
+    min-height: max(450px, calc(100svh - 138px));
     padding: 44px 30px 64px;
     gap: 28px;
     --green-board-frame-width: 10px;
@@ -96,9 +88,5 @@
   .actions {
     flex-wrap: wrap;
     gap: 12px;
-  }
-
-  .bottomline {
-    font-size: 8px;
   }
 }

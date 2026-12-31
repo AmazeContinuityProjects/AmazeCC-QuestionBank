@@ -3,8 +3,6 @@ import "./globals.css";
 
 import Background  from "@/components/Background";
 import { ThemeProvider } from "@/components/theme-provider";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
   title: "Amaze QBank — VIT Chennai",
@@ -22,11 +20,7 @@ export default function RootLayout({
       <body>
         <Background />
         <ThemeProvider>
-          <SiteHeader />
-
-          <main>{children}</main>
-
-          <SiteFooter />
+          {children}
         </ThemeProvider>
       </body>
     </html>

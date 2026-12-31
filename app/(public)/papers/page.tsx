@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 
 import { PageBackground } from "@/components/page-background";
-import { HeroSection } from "@/components/hero-section";
 import { PaperLibrary } from "@/components/paper-library";
 import { ContributeBand } from "@/components/contribute-band";
 import { papers, courses } from "@/lib/mock-data";
@@ -12,7 +11,7 @@ import {
   DEFAULT_SORT_OPTION
 } from "@/lib/question-bank-options";
 
-export default function HomePage() {
+export default function PapersPage() {
   const [search, setSearch] = useState("");
   const [course, setCourse] = useState<string>(ALL_FILTER_VALUE);
   const [exam, setExam] = useState<string>(ALL_FILTER_VALUE);
@@ -61,7 +60,6 @@ export default function HomePage() {
 
   return (
     <PageBackground>
-      <HeroSection />
       <PaperLibrary
         search={search}
         setSearch={setSearch}

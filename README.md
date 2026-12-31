@@ -31,9 +31,10 @@ There is no hosted demo or application screenshot in the repository yet. To expl
 
 | Page | Local route |
 | --- | --- |
-| Paper archive | [http://localhost:3000/](http://localhost:3000/) |
+| Landing page | [http://localhost:3000/](http://localhost:3000/) |
+| Paper archive | [http://localhost:3000/papers](http://localhost:3000/papers) |
 | Submission form and preview | [http://localhost:3000/submit](http://localhost:3000/submit) |
-| Moderation queue | [http://localhost:3000/admin](http://localhost:3000/admin) |
+| Moderation queue (admin only, not linked publicly; no login yet) | [http://localhost:3000/admin](http://localhost:3000/admin) |
 
 The submission preview is local only; nothing is uploaded or sent to an administrator.
 
@@ -96,10 +97,10 @@ npm run start
 
 ```text
 app/
-  admin/             Moderation queue page
-  submit/            Submission page
-  layout.tsx         Root layout, metadata, header, footer, theme provider
-  page.tsx           Paper archive
+  (landing)/         Landing page at / with a logo-only header
+  (public)/          Public app: papers/ and submit/
+  (admin)/           Moderation queue at /admin
+  layout.tsx         Root layout, metadata, background, theme provider
   globals.css        Global styles, design tokens, and theme variables
 components/          Reusable UI components and CSS Modules
 lib/

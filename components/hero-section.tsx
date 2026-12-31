@@ -22,16 +22,13 @@ export function HeroSection() {
         </p>
 
         <div className={styles.actions}>
-          <PrimaryLink href="#library">
+          <PrimaryLink href="/papers">
             Explore papers ↗
           </PrimaryLink>
 
           <QuietLink href="/submit">
             Contribute a paper ↗
           </QuietLink>
-        </div>
-        <div className={styles.bottomline}>
-          SCROLL TO EXPLORE ↓
         </div>
       </div>
 
